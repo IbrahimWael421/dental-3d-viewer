@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { makeStructureRecord, formatSide } from './dentalData.js';
 import { ToothHighlight } from './ToothHighlight.js';
 
-const MODEL_URL = '/models/teeth.glb';
+const MODEL_URL = `${import.meta.env.BASE_URL}models/teeth.glb`;
 const EXCLUDED_STRUCTURE_IDS = new Set(['left-maxilla', 'right-maxilla', 'mandible']);
 const $ = (selector) => document.querySelector(selector);
 
