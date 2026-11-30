@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f8" />
+    <meta name="description" content="Interactive 3D dental anatomy viewer." />
+    <title>Dental 3D Viewer</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Dental 3D Viewer home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span><strong>Dental</strong><small>ANATOMY VIEWER</small></span>
+        </a>
+        <div class="header-status"><span class="status-dot"></span><span id="status-text">Preparing viewer</span></div>
+        <button class="icon-button" id="reset-all" type="button" title="Reset viewer" aria-label="Reset viewer">↺</button>
+      </header>
+
+      <main class="workspace">
+        <section class="viewer-card" aria-label="3D dental model viewer">
+          <div class="viewer-heading">
+            <div><p class="eyebrow">ANATOMICAL EXPLORER</p><h1>Explore the dental arch</h1><p class="subheading">Select a structure to inspect its anatomy.</p></div>
+            <div class="model-badge"><span class="badge-icon">◉</span><span>Teeth &amp; gums <b>·</b> 28 teeth</span></div>
+          </div>
+          <div class="viewer-stage" id="viewer-stage">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div id="canvas-host" class="canvas-host"></div>
+            <div class="stage-caption"><span class="caption-pulse"></span>Interactive 3D model <span class="caption-divider">/</span> Drag to rotate · Scroll to zoom</div>
+            <div class="loading-overlay" id="loading-overlay"><div class="loader"></div><strong id="loading-title">Loading anatomy</strong><span id="loading-detail">Preparing the 3D model…</span></div>
+            <div class="error-overlay" id="error-overlay" hidden><span class="error-icon">!</span><strong>Model could not be loaded</strong><span id="error-detail">Check that the model file is available.</span></div>
+            <div class="view-toolbar" role="group" aria-label="Dental view mode">
+              <button class="view-button active" data-view="full" type="button"><span>◫</span>Full view</button>
+              <button class="view-button" data-view="upper" type="button"><span>⌃</span>Upper jaw</button>
+              <button class="view-button" data-view="lower" type="button"><span>⌄</span>Lower jaw</button>
+              <i aria-hidden="true"></i>
+              <button class="camera-button" id="reset-camera" type="button" title="Reset camera"><span>⟳</span><b>Reset</b></button>
+            </div>
+            <div class="zoom-controls" aria-label="Camera controls"><button id="zoom-in" type="button" title="Zoom in">+</button><span></span><button id="zoom-out" type="button" title="Zoom out">−</button></div>
+          </div>
+          <div class="viewer-footer"><div class="legend"><span class="legend-item"><i class="tooth-swatch"></i>Teeth</span><span class="legend-item"><i class="gum-swatch"></i>Gingiva</span></div><span class="attribution">Model: BodyParts3D / Anatomography, adapted by OrganUI</span></div>
+        </section>
+
+        <aside class="details-card" aria-label="Structure details">
+          <div class="details-top"><div><p class="eyebrow">INSPECTOR</p><h2>Structure details</h2></div><button id="clear-selection" class="clear-button" type="button" disabled>Clear</button></div>
+          <div id="empty-state" class="empty-state"><div class="tooth-outline">⌁</div><strong>No structure selected</strong><p>Click a tooth or gum in the model to see its details here.</p></div>
+          <div id="structure-details" class="structure-details" hidden>
+            <div class="selection-icon" id="selection-icon">T</div>
+            <span id="structure-type" class="type-label">TOOTH</span>
+            <h3 id="structure-name">Central incisor</h3>
+            <p id="structure-subtitle" class="structure-subtitle">Upper right</p>
+            <div id="fdi-chip" class="fdi-chip">FDI <b id="tooth-number">11</b></div>
+            <div class="detail-divider"></div>
+            <dl class="detail-list"><div><dt>Jaw</dt><dd id="detail-jaw">Upper</dd></div><div><dt>Model structure</dt><dd id="detail-mesh">upper-right-central-incisor</dd></div><div><dt>Structure ID</dt><dd id="detail-id">—</dd></div><div><dt>FMA concept</dt><dd id="detail-fma">—</dd></div></dl>
+            <button id="isolate-structure" class="isolate-button" type="button"><span>◉</span> Isolate structure</button>
+          </div>
+          <div class="panel-note"><span class="note-icon">i</span><p>For educational exploration only. This model is not intended for diagnosis or treatment planning.</p></div>
+        </aside>
+      </main>
+      <footer class="app-footer"><span>Designed for learning <b>·</b> Anatomical structures are illustrative</span><a href="https://github.com/organui/teeth-3d" target="_blank" rel="noreferrer">About this model <span>↗</span></a></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
